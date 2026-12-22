@@ -31,8 +31,9 @@ jobs:
       uses: CharlesJS/test-helpers/.github/setup-filesystems@0.3.12
     - name: Fetch stdbuf for older macOS
       if: matrix.os == 'macos-15-intel'
-      run: |
-        brew install coreutils
+      uses: tecolicom/actions-use-homebrew-tools@v1
+        with:
+          tools: coreutils
     - name: Fetch apt packages
       if: runner.os == 'Linux'
       run: |

@@ -25,6 +25,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
+    - name: Register Swift problem matcher
+      run: echo "::add-matcher::.github/swift-matcher.json"
     - uses: SwiftyLab/setup-swift@latest
     - name: Install file system support
       if: ${{ inputs.setup_filesystems }}

@@ -1,0 +1,30 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "swift-compiler-and-xctest",
+      "pattern": [
+        {
+          "regexp": "^(.+\\.swift):(\\d+):(?:(\\d+):)?\\s*(error|warning|note):\\s*(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      ]
+    },
+    {
+      "owner": "swift-testing",
+      "pattern": [
+        {
+          "regexp": "^✘ Test .+ recorded an issue at ([^:]+\\.swift):(\\d+):(\\d+):\\s*(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      ]
+    }
+  ]
+}
+

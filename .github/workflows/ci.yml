@@ -26,11 +26,40 @@ jobs:
     steps:
     - uses: actions/checkout@v6
     - name: Register Swift problem matcher
-      runs:
-        using: 'composite'
-        steps:
-          - shell: bash
-            run: echo "::add-matcher::${{ github.action_path }}/swift-matcher.json"
+      shell: bash
+      run: |
+        cat << 'EOF' > "$RUNNER_TEMP/swift-matcher.json"
+        {
+          "problemMatcher": [
+            {
+              "owner": "swift-compiler-and-xctest",
+              "pattern": [
+                {
+                  "regexp": "^(.+\\.swift):(\\d+):(?:(\\d+):)?\\s*(error|warning|note):\\s*(.+)$",
+                  "file": 1,
+                  "line": 2,
+                  "column": 3,
+                  "severity": 4,
+                  "message": 5
+                }
+              ]
+            },
+            {
+              "owner": "swift-testing",
+              "pattern": [
+                {
+                  "regexp": "^✘ Test .+ recorded an issue at ([^:]+\\.swift):(\\d+):(\\d+):\\s*(.+)$",
+                  "file": 1,
+                  "line": 2,
+                  "column": 3,
+                  "message": 4
+                }
+              ]
+            }
+          ]
+        }
+        EOF
+        echo "::add-matcher::$RUNNER_TEMP/swift-matcher.json"
     - uses: SwiftyLab/setup-swift@latest
     - name: Install file system support
       if: ${{ inputs.setup_filesystems }}

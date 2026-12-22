@@ -34,8 +34,8 @@ jobs:
     - name: Fetch stdbuf for older macOS
       if: matrix.os == 'macos-15-intel'
       uses: tecolicom/actions-use-homebrew-tools@v1
-        with:
-          tools: coreutils
+      with:
+        tools: coreutils
     - name: Fetch apt packages
       if: runner.os == 'Linux'
       run: |

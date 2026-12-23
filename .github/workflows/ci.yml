@@ -61,6 +61,7 @@ jobs:
         EOF
         echo "::add-matcher::$RUNNER_TEMP/swift-matcher.json"
     - uses: SwiftyLab/setup-swift@latest
+      if: runner.os == 'Linux'
     - name: Install file system support
       if: ${{ inputs.setup_filesystems }}
       uses: CharlesJS/test-helpers/.github/setup-filesystems@0.3.12
@@ -99,7 +100,12 @@ jobs:
           echo "flags=--traits ${{ matrix.traits }}" >> $GITHUB_OUTPUT
         fi
     - name: Build
-      run: swift build --build-tests --enable-code-coverage -v ${{ steps.traits.outputs.flags }}
+      run: |
+        if [ "${{ matrix.os }}" = "macos-15-intel" ]; then
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+        fi
+
+        swift build --build-tests --enable-code-coverage -v ${{ steps.traits.outputs.flags }}
     - name: Run tests
       run: |
         if [ "${{ runner.os }}" = "Linux" ]; then
